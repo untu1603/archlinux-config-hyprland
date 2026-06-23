@@ -27,6 +27,7 @@ window#waybar {
 #network,
 #pulseaudio,
 #temperature,
+#battery,
 #clock {
     margin: 0 6px;
     padding: 0 10px;
