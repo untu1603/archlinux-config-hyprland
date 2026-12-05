@@ -22,8 +22,13 @@ tooltip label {
 }
 
 #custom-logo,
+#custom-updates,
 #workspaces,
 #window,
+#windowcount,
+#submap,
+#language,
+#disk,
 #clock,
 #idle_inhibitor,
 #pulseaudio,
@@ -92,6 +97,15 @@ tooltip label {
     color: #f9e2af;
 }
 
+#submap {
+    color: #f9e2af;
+    border-color: #f9e2af;
+}
+
+#custom-updates {
+    color: #a6e3a1;
+}
+
 #pulseaudio.muted,
 #network.disconnected,
 #bluetooth.disabled,
@@ -101,12 +115,14 @@ tooltip label {
 
 #cpu.warning,
 #memory.warning,
+#disk.warning,
 #battery.warning {
     color: #f9e2af;
 }
 
 #cpu.critical,
 #memory.critical,
+#disk.critical,
 #temperature.critical,
 #battery.critical {
     color: #f38ba8;

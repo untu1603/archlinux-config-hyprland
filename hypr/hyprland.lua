@@ -10,6 +10,7 @@
 local terminal = "kitty"
 local fileManager = "dolphin"
 local menu = "hyprlauncher"
+local editor = "code" -- change to codium/code-oss if that is your installed editor
 local mainMod = "SUPER"
 
 -------------------
@@ -18,6 +19,9 @@ local mainMod = "SUPER"
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("waybar")
+    -- Optional clipboard history; these guarded watchers start only when both tools exist.
+    hl.exec_cmd("sh -c 'command -v wl-paste >/dev/null 2>&1 && command -v cliphist >/dev/null 2>&1 && wl-paste --type text --watch cliphist store'")
+    hl.exec_cmd("sh -c 'command -v wl-paste >/dev/null 2>&1 && command -v cliphist >/dev/null 2>&1 && wl-paste --type image --watch cliphist store'")
 end)
 
 -------------------------------
@@ -123,6 +127,7 @@ hl.gesture({
 
 -- Launch and session controls.
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(editor))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
@@ -144,6 +149,22 @@ hl.bind(mainMod .. " + SHIFT + left", hl.dsp.window.move({ direction = "left" })
 hl.bind(mainMod .. " + SHIFT + right", hl.dsp.window.move({ direction = "right" }))
 hl.bind(mainMod .. " + SHIFT + up", hl.dsp.window.move({ direction = "up" }))
 hl.bind(mainMod .. " + SHIFT + down", hl.dsp.window.move({ direction = "down" }))
+hl.bind(mainMod .. " + G", hl.dsp.group.toggle())
+hl.bind(mainMod .. " + CTRL + R", hl.dsp.submap("resize"))
+
+-- A visible, temporary resize mode; Escape always returns to normal binds.
+hl.define_submap("resize", function()
+    hl.bind("right", hl.dsp.window.resize({ x = 24, y = 0, relative = true }), { repeating = true })
+    hl.bind("left", hl.dsp.window.resize({ x = -24, y = 0, relative = true }), { repeating = true })
+    hl.bind("down", hl.dsp.window.resize({ x = 0, y = -24, relative = true }), { repeating = true })
+    hl.bind("up", hl.dsp.window.resize({ x = 0, y = 24, relative = true }), { repeating = true })
+    hl.bind("l", hl.dsp.window.resize({ x = 24, y = 0, relative = true }), { repeating = true })
+    hl.bind("h", hl.dsp.window.resize({ x = -24, y = 0, relative = true }), { repeating = true })
+    hl.bind("j", hl.dsp.window.resize({ x = 0, y = -24, relative = true }), { repeating = true })
+    hl.bind("k", hl.dsp.window.resize({ x = 0, y = 24, relative = true }), { repeating = true })
+    hl.bind("Escape", hl.dsp.submap("reset"))
+    hl.bind("Return", hl.dsp.submap("reset"))
+end)
 
 -- Workspaces 1–10 (Super+0 selects workspace 10).
 for i = 1, 10 do
@@ -176,6 +197,9 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true 
 -- Screenshots (optional: grim, slurp, wl-clipboard).
 hl.bind("Print", hl.dsp.exec_cmd("grim - | wl-copy"))
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd("sh -c 'grim -g \"$(slurp)\" - | wl-copy'"))
+
+-- Clipboard history picker (optional: cliphist, wl-clipboard, wofi).
+hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("sh -c 'entry=$(cliphist list | wofi --dmenu) && [ -n \"$entry\" ] && printf \"%s\\n\" \"$entry\" | cliphist decode | wl-copy'"))
 
 -------------------------
 ---- WINDOW RULES ----

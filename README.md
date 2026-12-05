@@ -19,6 +19,9 @@ Waybar dùng các module có sẵn của Waybar và phụ thuộc biểu tượn
 - `blueman-manager` và `bluetoothctl`: quản lý Bluetooth; nhấp phải tắt Bluetooth, nhấp giữa bật lại.
 - `grim`, `slurp`, `wl-clipboard`: chụp toàn màn hình bằng `Print`, chụp vùng chọn bằng `Shift + Print`.
 - `playerctl`: điều khiển media bằng các phím media.
+- `cliphist`, `wl-clipboard`, `wofi`: lưu lịch sử clipboard và mở bằng `Super + Shift + V`. Clipboard history lưu nội dung đã sao chép trong cache người dùng; xóa bằng `cliphist wipe` khi cần.
+- `pacman-contrib`: cung cấp `checkupdates` để Waybar đếm gói Arch đang chờ. Nhấp vào số cập nhật sẽ mở `pacman -Syu` trong terminal.
+- `code` (hoặc `codium` / `code-oss`): editor mở bằng `Super + D`; đổi tên lệnh ở đầu `hyprland.lua` nếu cần.
 
 ## Phím tắt chính
 
@@ -27,6 +30,7 @@ Waybar dùng các module có sẵn của Waybar và phụ thuộc biểu tượn
 | `Super + Return` | Mở terminal |
 | `Super + E` | Mở trình quản lý tệp |
 | `Super + R` | Mở launcher |
+| `Super + D` | Mở code editor |
 | `Super + Q` | Đóng cửa sổ hiện tại |
 | `Super + L` | Khóa màn hình (cần `hyprlock`) |
 | `Super + Tab` / `Super + Shift + Tab` | Chuyển cửa sổ |
@@ -35,6 +39,11 @@ Waybar dùng các module có sẵn của Waybar và phụ thuộc biểu tượn
 | `Super + S` | Hiện/ẩn scratchpad |
 | `Super + mũi tên` | Chuyển tiêu điểm cửa sổ |
 | `Super + Shift + mũi tên` | Di chuyển cửa sổ |
+| `Super + G` | Gom/tách cửa sổ thành nhóm tab |
+| `Super + Ctrl + R`, sau đó `H/J/K/L` hoặc mũi tên | Vào chế độ resize; `Esc` để thoát |
+| `Super + Shift + V` | Mở lịch sử clipboard (cần tiện ích tùy chọn) |
 | Phím âm lượng/độ sáng | Điều chỉnh âm thanh và độ sáng |
+
+Waybar bổ sung bộ đếm cửa sổ workspace, trạng thái chế độ resize và layout bàn phím, mức dùng phân vùng `/`, cùng số gói Arch đang chờ cập nhật. Bộ đếm cập nhật cần `pacman-contrib`; nó chỉ kiểm tra và hiển thị, chỉ chạy cập nhật sau khi bạn nhấp và xác nhận trong terminal.
 
 Bố cục bàn phím mặc định là US. Tỷ lệ màn hình giữ mặc định của Hyprland; nếu chữ nhỏ, điều chỉnh scale theo output thực tế bằng `hyprctl monitors` trước khi thêm cấu hình monitor cố định.
