@@ -1,41 +1,123 @@
+/* Compact Catppuccin-inspired theme with clear status states. */
 * {
-    font-family: "JetBrainsMono Nerd Font";
-    font-size: 13px;
+    font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
+    font-size: 12px;
     min-height: 0;
 }
 
 window#waybar {
-    background: #1e1e2e;
     color: #cdd6f4;
-    border-bottom: 1px solid #313244;
+    background: transparent;
+}
+
+tooltip {
+    color: #cdd6f4;
+    background: #181825;
+    border: 1px solid #45475a;
+    border-radius: 8px;
+}
+
+tooltip label {
+    padding: 5px;
+}
+
+#custom-logo,
+#workspaces,
+#window,
+#clock,
+#idle_inhibitor,
+#pulseaudio,
+#backlight,
+#network,
+#bluetooth,
+#cpu,
+#memory,
+#temperature,
+#battery,
+#tray {
+    background: #1e1e2e;
+    border: 1px solid #313244;
+    border-radius: 9px;
+    margin: 3px 2px;
+    padding: 0 10px;
+}
+
+#custom-logo {
+    color: #89b4fa;
+    padding: 0 12px;
+}
+
+#workspaces {
+    padding: 0 4px;
 }
 
 #workspaces button {
-    padding: 0 8px;
-    margin: 4px;
-    border-radius: 6px;
     color: #a6adc8;
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+    padding: 0 8px;
+    margin: 3px 1px;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+#workspaces button:hover {
+    color: #cdd6f4;
+    background: #313244;
+    box-shadow: none;
 }
 
 #workspaces button.active {
-    background: #89b4fa;
     color: #11111b;
+    background: #89b4fa;
 }
 
-#cpu,
-#memory,
-#network,
-#pulseaudio,
-#temperature,
-#battery,
-#clock {
-    margin: 0 6px;
-    padding: 0 10px;
-    border-radius: 6px;
-    background: #313244;
+#workspaces button.urgent {
+    color: #11111b;
+    background: #f38ba8;
+}
+
+#window {
+    color: #bac2de;
 }
 
 #clock {
-    background: #89b4fa;
     color: #11111b;
+    background: #89b4fa;
+    border-color: #89b4fa;
+    font-weight: bold;
+}
+
+#idle_inhibitor.activated {
+    color: #f9e2af;
+}
+
+#pulseaudio.muted,
+#network.disconnected,
+#bluetooth.disabled,
+#bluetooth.off {
+    color: #6c7086;
+}
+
+#cpu.warning,
+#memory.warning,
+#battery.warning {
+    color: #f9e2af;
+}
+
+#cpu.critical,
+#memory.critical,
+#temperature.critical,
+#battery.critical {
+    color: #f38ba8;
+    border-color: #f38ba8;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: #a6e3a1;
+}
+
+#tray {
+    padding: 0 8px;
 }
