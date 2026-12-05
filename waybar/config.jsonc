@@ -25,7 +25,9 @@
         "custom/updates",
         "disk",
         "pulseaudio",
+        "pulseaudio/slider",
         "backlight",
+        "backlight/slider",
         "network",
         "bluetooth",
         "cpu",
@@ -138,12 +140,24 @@
         "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
         "tooltip-format": "Thiết bị: {desc}\nÂm lượng: {volume}%"
     },
+    "pulseaudio/slider": {
+        "min": 0,
+        "max": 100,
+        "orientation": "horizontal",
+        "zero-on-mute": false,
+        "unmute-on-volume-change": false
+    },
     "backlight": {
         "format": "{icon} {percent}%",
         "format-icons": ["󰃞", "󰃟", "󰃠"],
         "min-length": 7,
         "scroll-step": 5,
         "tooltip-format": "Độ sáng màn hình: {percent}%"
+    },
+    "backlight/slider": {
+        "min": 10,
+        "max": 100,
+        "orientation": "horizontal"
     },
     "network": {
         "interval": 5,

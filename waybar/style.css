@@ -1,7 +1,7 @@
 /* Compact Catppuccin-inspired theme with clear status states. */
 * {
     font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
-    font-size: 12px;
+    font-size: 14px;
     min-height: 0;
 }
 
@@ -39,12 +39,15 @@ tooltip label {
 #memory,
 #temperature,
 #battery,
+#pulseaudio-slider,
+#backlight-slider,
 #tray {
     background: #1e1e2e;
     border: 1px solid #313244;
     border-radius: 9px;
-    margin: 3px 2px;
-    padding: 0 10px;
+    min-height: 0;
+    margin: 2px 2px;
+    padding: 0 12px;
 }
 
 #custom-logo {
@@ -136,4 +139,38 @@ tooltip label {
 
 #tray {
     padding: 0 8px;
+}
+
+/* Direct tap and drag targets for volume and brightness. */
+#pulseaudio-slider,
+#backlight-slider {
+    min-width: 120px;
+    padding: 0 8px;
+}
+
+#pulseaudio-slider trough,
+#backlight-slider trough {
+    min-width: 104px;
+    min-height: 14px;
+    border-radius: 7px;
+    background-color: #45475a;
+}
+
+#pulseaudio-slider highlight,
+#backlight-slider highlight {
+    min-height: 14px;
+    border-radius: 7px;
+    background-color: #89b4fa;
+}
+
+#pulseaudio-slider slider,
+#backlight-slider slider {
+    min-width: 22px;
+    min-height: 30px;
+    background-image: none;
+    background-color: #cba6f7;
+    border: 2px solid #1e1e2e;
+    border-radius: 8px;
+    box-shadow: none;
+    opacity: 1;
 }
