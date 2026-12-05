@@ -6,6 +6,8 @@ Cấu hình Waybar và Hyprland Lua hướng tới laptop NEC VersaPro VKT12/SG:
 
 Chép `hypr/hyprland.lua` vào `~/.config/hypr/hyprland.lua` và toàn bộ thư mục `waybar/` vào `~/.config/waybar/`. Cấu hình này dùng Lua API gốc của Hyprland 0.55 trở lên. Đăng xuất rồi đăng nhập lại Hyprland để nạp autostart và cấu hình; chỉnh sửa tiếp theo có thể nạp bằng `hyprctl reload` và khởi động lại Waybar.
 
+Waybar giữ chiều cao và kích thước nút workspace gọn như cấu hình ban đầu. Âm lượng và độ sáng có thanh trượt chạm/kéo trực tiếp. Hyprland bật touch device và để tự ánh xạ màn hình; nếu thiết bị chạm bị ánh xạ nhầm, xem tên output bằng `hyprctl monitors` rồi đặt `input.touchdevice.output` trong `hyprland.lua`.
+
 ## Ứng dụng và tiện ích
 
 Các lệnh gọi trực tiếp trong Hyprland: `kitty`, `dolphin`, `hyprlauncher`, `waybar`, `wpctl` và `brightnessctl`. Hãy sửa các biến `terminal`, `fileManager`, `menu` ở đầu `hyprland.lua` nếu ứng dụng trên máy có tên khác.
