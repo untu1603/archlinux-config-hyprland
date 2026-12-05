@@ -107,11 +107,6 @@ hl.config({
         kb_rules = "",
         follow_mouse = 1,
         sensitivity = 0,
-        touchdevice = {
-            enabled = true,
-            -- Leave output unset for auto-mapping. If needed, use the internal
-            -- monitor name from `hyprctl monitors`, e.g. output = "eDP-1".
-        },
         touchpad = {
             natural_scroll = false,
             disable_while_typing = true,
